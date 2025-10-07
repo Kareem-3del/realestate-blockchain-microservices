@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: realstate_postgres
+    environment:
+      POSTGRES_USER: realstate
+      POSTGRES_PASSWORD: realstate123
+      POSTGRES_DB: realstate_blockchain
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - realstate-network
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: .
+      dockerfile: ./apps/services/api-gateway/Dockerfile
+    container_name: realstate_api_gateway
+    ports:
+      - '3000:3000'
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_URL=postgresql://realstate:realstate123@postgres:5432/realstate_blockchain
+    depends_on:
+      - postgres
+    networks:
+      - realstate-network
+    volumes:
+      - ./apps/services/api-gateway:/app
+      - /app/node_modules
+
+  # Frontend
+  web:
+    build:
+      context: .
+      dockerfile: ./apps/web/Dockerfile
+    container_name: realstate_web
+    ports:
+      - '3001:3000'
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:3000/api/v1
+    depends_on:
+      - api-gateway
+    networks:
+      - realstate-network
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules
+      - /app/.next
+
+volumes:
+  postgres_data:
+
+networks:
+  realstate-network:
+    driver: bridge

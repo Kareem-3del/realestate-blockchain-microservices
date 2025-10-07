@@ -1,0 +1,1 @@
+{"version":3,"file":"event-listener.service.d.ts","sourceRoot":"","sources":["event-listener.service.ts"],"names":[],"mappings":"AAAA,OAAO,EAAc,YAAY,EAAE,MAAM,gBAAgB,CAAC;AAQ1D,qBACa,oBAAqB,YAAW,YAAY;IACvD,OAAO,CAAC,QAAQ,CAAkB;IAClC,OAAO,CAAC,SAAS,CAA2C;IAE5D,YAAY;IAKZ,OAAO,CAAC,kBAAkB;YAYZ,mBAAmB;IAqBjC,OAAO,CAAC,sBAAsB;IA0GxB,qBAAqB;IAqBrB,wBAAwB;CA4C/B"}
